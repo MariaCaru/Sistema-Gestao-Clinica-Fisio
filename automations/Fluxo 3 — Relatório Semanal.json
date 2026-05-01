@@ -1,0 +1,160 @@
+{
+  "name": "Fluxo 3 — Relatório Semanal",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1a67074a-142f-482b-8e93-0e48f85ee8c6",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://glzmhpvsgqonuphkbpxv.supabase.co/functions/v1/relatorio-semanal",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdsem1ocHZzZ3FvbnVwaGticHh2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc1MTE5NDIsImV4cCI6MjA5MzA4Nzk0Mn0.-uwdjL_Nsi5_WegNqUl-0s5YWq225AC6D58r-TB1Ye4"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "26d50426-3f3c-413a-aab9-7eb5a82dc878",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://webhook.site/117359ca-56cc-4c34-a032-151c30dfae8e",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "para",
+              "value": "dra.fernanda@clinica.com"
+            },
+            {
+              "name": "assunto",
+              "value": "=Relatório Semanal — {{ $json.periodo.semana }}"
+            },
+            {
+              "name": "periodo",
+              "value": "={{ $json.periodo.semana }}"
+            },
+            {
+              "name": "total_sessoes",
+              "value": "={{ $json.resumo.total_sessoes }}"
+            },
+            {
+              "name": "sessoes_concluidas",
+              "value": "={{ $json.resumo.sessoes_concluidas }}"
+            },
+            {
+              "name": "no_shows",
+              "value": "={{ $json.resumo.no_shows }}"
+            },
+            {
+              "name": "taxa_no_show",
+              "value": "={{ $json.resumo.taxa_no_show_percent }}%"
+            },
+            {
+              "name": "receita_estimada",
+              "value": "=R$ {{ $json.resumo.receita_estimada_reais }}"
+            },
+            {
+              "name": "pacientes_novos",
+              "value": "={{ $json.resumo.pacientes_novos }}"
+            },
+            {
+              "name": "pendentes_followup",
+              "value": "={{ $json.resumo.pendentes_followup }}"
+            },
+            {
+              "name": "detalhes",
+              "value": "={{ JSON.stringify($json.detalhes) }}"
+            },
+            {
+              "name": "canal",
+              "value": "email_simulado"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "6c9ef751-7642-430d-841e-c21b96002ff7",
+      "name": "HTTP Request1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c0979bb8-2cfa-4546-95bc-17e1d88e4c00",
+  "meta": {
+    "instanceId": "c38f02a3ae86e5eb47c49beb216ac63b98c627e5ba7bf91b6b669eebf66d7e3d"
+  },
+  "id": "ibqaGQx8VWI4oTwU",
+  "tags": []
+}
